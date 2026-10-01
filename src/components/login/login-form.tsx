@@ -7,6 +7,7 @@ import {
   InfoIcon,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useNavigate } from "react-router";
 
 import { Button } from "../../../@/components/ui/button";
 import { Input } from "../../../@/components/ui/input";
@@ -34,6 +35,7 @@ const profileContent = {
 
 export function LoginForm({ profile, onBack }: LoginFormProps) {
   const { label, email, Icon } = profileContent[profile];
+  const navigate = useNavigate();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,6 +89,7 @@ export function LoginForm({ profile, onBack }: LoginFormProps) {
             <button
               type="button"
               className="text-xs font-medium text-violet-700 hover:underline"
+              onClick={() => navigate("/recuperar-senha")}
             >
               Esqueci minha senha?
             </button>
@@ -114,6 +117,7 @@ export function LoginForm({ profile, onBack }: LoginFormProps) {
         <button
           type="button"
           className="font-medium text-violet-700 hover:underline"
+          onClick={() => navigate(`/cadastro?perfil=${profile}`)}
         >
           Cadastre-se
         </button>
