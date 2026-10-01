@@ -4,6 +4,7 @@ import Home from '@/pages/home'
 import Login from '@/pages/login'
 import Cadastro from '@/pages/cadastro'
 import RecuperarSenha from '@/pages/recuperar-senha'
+import DashboardEstudante from '@/pages/dashboard/dashboard-estudante'
 
 export const router = createBrowserRouter([
   {
@@ -21,5 +22,9 @@ export const router = createBrowserRouter([
   {
     path: '/recuperar-senha',
     element: <RecuperarSenha />,
+  },
+  {
+    path: '/dashboard-estudante',
+    element: <DashboardEstudante />,
   },
 ])
