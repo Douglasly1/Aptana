@@ -9,6 +9,8 @@ type DashboardHeaderProps = {
   cartoesHoje: number;
   minutosSemana: number;
   onLogout: () => void;
+  indicators?: IndicadorProps[];
+  notificationCount?: number;
 };
 
 type IndicadorProps = {
@@ -37,7 +39,27 @@ export function DashboardHeader({
   cartoesHoje,
   minutosSemana,
   onLogout,
+  indicators,
+  notificationCount,
 }: DashboardHeaderProps) {
+  const indicadores = indicators ?? [
+    {
+      icon: <Flame className="size-5 shrink-0 text-orange-500" />,
+      value: diasSequencia,
+      label: "dias de sequência",
+    },
+    {
+      icon: <BookOpen className="size-5 shrink-0 text-violet-700" />,
+      value: cartoesHoje,
+      label: "cards hoje",
+    },
+    {
+      icon: <Clock3 className="size-5 shrink-0 text-green-600" />,
+      value: minutosSemana,
+      label: "minutos esta semana",
+    },
+  ];
+
   return (
     <header className="border-b border-violet-100 bg-white shadow-sm">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
@@ -72,9 +94,14 @@ export function DashboardHeader({
             variant="ghost"
             size="icon"
             aria-label="Notificações"
-            className="text-slate-600 hover:bg-violet-50 hover:text-violet-700"
+            className="relative text-slate-600 hover:bg-violet-50 hover:text-violet-700"
           >
             <Bell className="size-5" />
+            {!!notificationCount && (
+              <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-amber-500 text-[9px] font-bold text-white">
+                {notificationCount}
+              </span>
+            )}
           </Button>
           <Button
             type="button"
@@ -89,22 +116,17 @@ export function DashboardHeader({
       </div>
 
       <div className="border-t border-violet-50 bg-[#fbfaff] px-4 py-3 sm:px-6 mb-4">
-        <div className="mx-auto grid w-full max-w-3xl grid-cols-3 divide-x divide-violet-200">
-          <Indicador
-            icon={<Flame className="size-5 shrink-0 text-orange-500" />}
-            value={diasSequencia}
-            label="dias de sequência"
-          />
-          <Indicador
-            icon={<BookOpen className="size-5 shrink-0 text-violet-700" />}
-            value={cartoesHoje}
-            label="cards hoje"
-          />
-          <Indicador
-            icon={<Clock3 className="size-5 shrink-0 text-green-600" />}
-            value={minutosSemana}
-            label="minutos esta semana"
-          />
+        <div
+          className={`mx-auto grid w-full divide-x divide-violet-200 ${indicadores.length === 4 ? "max-w-5xl grid-cols-2 sm:grid-cols-4" : "max-w-3xl grid-cols-3"}`}
+        >
+          {indicadores.map((indicador) => (
+            <Indicador
+              key={indicador.label}
+              icon={indicador.icon}
+              value={indicador.value}
+              label={indicador.label}
+            />
+          ))}
         </div>
       </div>
     </header>

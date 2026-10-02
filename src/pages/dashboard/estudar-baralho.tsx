@@ -11,7 +11,7 @@ import {
 import { useNavigate, useParams } from "react-router";
 
 import { Button } from "../../../@/components/ui/button";
-import { dadosTurmas } from "./dashboard-estudante";
+import { dadosTurmas } from "./student-tabs/dashboard-estudante-data";
 
 type Etapa = "pergunta" | "resposta" | "conclusao";
 
