@@ -5,6 +5,7 @@ import Login from '@/pages/login'
 import Cadastro from '@/pages/cadastro'
 import RecuperarSenha from '@/pages/recuperar-senha'
 import DashboardEstudante from '@/pages/dashboard/dashboard-estudante'
+import EstudarBaralho from '@/pages/dashboard/estudar-baralho'
 
 export const router = createBrowserRouter([
   {
@@ -26,5 +27,9 @@ export const router = createBrowserRouter([
   {
     path: '/dashboard-estudante',
     element: <DashboardEstudante />,
+  },
+  {
+    path: '/dashboard-estudante/baralho/:baralhoId',
+    element: <EstudarBaralho />,
   },
 ])

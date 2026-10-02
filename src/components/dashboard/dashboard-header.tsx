@@ -101,7 +101,7 @@ export function DashboardHeader({
             label="cards hoje"
           />
           <Indicador
-            icon={<Clock3 className="size-5 shrink-0 text-sky-600" />}
+            icon={<Clock3 className="size-5 shrink-0 text-green-600" />}
             value={minutosSemana}
             label="minutos esta semana"
           />
