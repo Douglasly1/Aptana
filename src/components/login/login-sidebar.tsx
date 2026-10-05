@@ -17,7 +17,7 @@ export function AptanaBrand() {
 
 export function LoginSidebar() {
   return (
-    <aside className="relative hidden min-h-screen w-[330px] shrink-0 overflow-hidden bg-gradient-to-b from-[#7900e8] via-[#7000dc] to-[#6900d1] px-10 py-11 text-white lg:flex lg:flex-col">
+    <aside className="relative hidden w-[330px] shrink-0 overflow-hidden bg-gradient-to-b from-[#7900e8] via-[#7000dc] to-[#6900d1] px-10 py-11 text-white lg:flex lg:flex-col">
       <AptanaBrand />
       <div className="mt-14">
         <h1 className="max-w-60 text-[38px] leading-[0.94] font-bold tracking-[-0.045em]">

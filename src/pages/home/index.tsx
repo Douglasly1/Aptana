@@ -11,7 +11,7 @@ import {
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f8f7fb] px-4">
+    <main className="w-full">
       <Card className="w-full max-w-md text-center shadow-xl ring-slate-200">
         <CardHeader>
           <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-xl bg-violet-700 text-2xl font-bold text-white">

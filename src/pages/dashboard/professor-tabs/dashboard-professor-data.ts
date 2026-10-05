@@ -12,10 +12,20 @@ export type PastaData = {
   baralhos: BaralhoData[];
 };
 
+export type AlunoData = {
+  id: number;
+  nome: string;
+  email: string;
+  status: "ativo" | "inativo";
+  dias_desde_atividade: number;
+};
+
 export type Turma = {
   id: number;
   titulo: string;
   professor: string;
+  codigo: string;
+  alunos: AlunoData[];
   quantidade_alunos: number;
   quantidade_cards: number;
   estudos_hoje: number;
@@ -142,7 +152,31 @@ export const dadosTurmas: Turma[] = [
     id: 1,
     titulo: "9º Ano - Matemática",
     professor: "Prof. Silva",
-    quantidade_alunos: 7,
+    codigo: "MAT9A-2026",
+    alunos: [
+      {
+        id: 1,
+        nome: "Maria Santos",
+        email: "maria@email.com",
+        status: "inativo",
+        dias_desde_atividade: 7,
+      },
+      {
+        id: 2,
+        nome: "Pedro Oliveira",
+        email: "pedro@email.com",
+        status: "ativo",
+        dias_desde_atividade: 3,
+      },
+      {
+        id: 3,
+        nome: "Ana Costa",
+        email: "ana@email.com",
+        status: "ativo",
+        dias_desde_atividade: 1,
+      },
+    ],
+    quantidade_alunos: 3,
     quantidade_cards: 24,
     estudos_hoje: 0,
     pastas: [

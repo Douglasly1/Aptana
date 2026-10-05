@@ -172,7 +172,7 @@ export default function AnalyticsCompleto() {
   const tituloPeriodo = useMemo(() => periodo.toLowerCase(), [periodo]);
 
   return (
-    <div className="min-h-screen bg-[#faf9fd] text-slate-950">
+    <div className="w-full">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex min-h-16 w-full max-w-7xl flex-col gap-4 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
@@ -197,7 +197,7 @@ export default function AnalyticsCompleto() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="w-full space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <span className="sr-only">Período selecionado: {tituloPeriodo}. Baralho selecionado: {baralho}.</span>
         <CardsResumo dados={dados} />
         <div className="grid gap-6 lg:grid-cols-2">

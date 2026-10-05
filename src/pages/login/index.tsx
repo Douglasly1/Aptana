@@ -41,9 +41,9 @@ function Login() {
   const [activeProfile, setActiveProfile] = useState<LoginProfile | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#f8f7fb] text-slate-950 lg:flex">
+    <div className="w-full lg:flex">
       <LoginSidebar />
-      <main className="relative flex min-h-screen flex-1 flex-col">
+      <main className="relative flex flex-1 flex-col">
         <header className="bg-gradient-to-r from-[#7900e8] to-[#6900d1] px-5 py-4 lg:hidden">
           <AptanaBrand />
         </header>

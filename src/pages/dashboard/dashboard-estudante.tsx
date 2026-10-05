@@ -37,7 +37,7 @@ export default function DashboardEstudante() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#faf9fd] text-slate-950">
+    <div className="w-full">
       <DashboardHeader
         userName="Estudante"
         diasSequencia={7}
@@ -45,7 +45,7 @@ export default function DashboardEstudante() {
         minutosSemana={120}
         onLogout={() => navigate("/login")}
       />
-      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <main className="w-full px-4 py-6 sm:px-6 lg:px-8">
         <nav className="mb-8 flex flex-wrap gap-3" aria-label="Seções do dashboard">
           {tabs.map((item) => (
             <button

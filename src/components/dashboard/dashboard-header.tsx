@@ -61,10 +61,10 @@ export function DashboardHeader({
   ];
 
   return (
-    <header className="border-b border-violet-100 bg-white shadow-sm">
+    <header className="w-full border-b border-violet-100 bg-white shadow-sm">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-4">
-          <div className="flex min-w-0 items-center gap-2 border-slate-200 pl-4 ">
+          <div className="flex min-w-0 items-center gap-2 border-slate-200">
             <Link
               to="/"
               aria-label="Página inicial da Aptana"
@@ -115,18 +115,20 @@ export function DashboardHeader({
         </div>
       </div>
 
-      <div className="border-t border-violet-50 bg-[#fbfaff] px-4 py-3 sm:px-6 mb-4">
-        <div
-          className={`mx-auto grid w-full divide-x divide-violet-200 ${indicadores.length === 4 ? "max-w-5xl grid-cols-2 sm:grid-cols-4" : "max-w-3xl grid-cols-3"}`}
-        >
-          {indicadores.map((indicador) => (
-            <Indicador
-              key={indicador.label}
-              icon={indicador.icon}
-              value={indicador.value}
-              label={indicador.label}
-            />
-          ))}
+      <div className="mb-4 w-full border-t border-violet-50 bg-[#fbfaff]">
+        <div className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+          <div
+            className={`mx-auto grid w-full divide-x divide-violet-200 ${indicadores.length === 4 ? "max-w-5xl grid-cols-2 sm:grid-cols-4" : "max-w-3xl grid-cols-3"}`}
+          >
+            {indicadores.map((indicador) => (
+              <Indicador
+                key={indicador.label}
+                icon={indicador.icon}
+                value={indicador.value}
+                label={indicador.label}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </header>

@@ -107,10 +107,13 @@ export default function EstudarBaralho() {
 
   if (!baralho || baralho.cards.length === 0) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f2eefb] p-6">
+      <main className="grid place-items-center p-6">
         <section className="rounded-2xl bg-white p-8 text-center shadow-lg">
           <h1 className="text-xl font-semibold">Baralho não encontrado</h1>
-          <Button className="mt-5" onClick={() => navigate("/dashboard-estudante")}>
+          <Button
+            className="mt-5"
+            onClick={() => navigate("/dashboard-estudante")}
+          >
             Voltar às disciplinas
           </Button>
         </section>
@@ -130,53 +133,75 @@ export default function EstudarBaralho() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f2eefb] text-slate-950">
-      <header className="bg-violet-700 text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 pb-3 pt-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <Button
-              type="button"
-              variant="secondary"
-              className="h-9 gap-2 bg-white text-slate-800 hover:bg-violet-50"
-              onClick={() => navigate("/dashboard-estudante")}
-            >
-              <ArrowLeft className="size-4" />
-              Voltar
-            </Button>
-            <span className="grid size-9 place-items-center rounded-lg bg-white font-bold text-violet-700">
-              A
-            </span>
-            <span>
-              <strong className="block text-sm font-medium">{baralho.nome}</strong>
-              <span className="block text-xs text-violet-200">
-                {etapa === "conclusao"
-                  ? "Baralho concluído"
-                  : `Card ${indice + 1} de ${baralho.cards.length}`}
+    <div className="w-full">
+      <header className="bg-[#8000e5] text-white">
+        <div className="mx-auto max-w-6xl px-4 pb-3 pt-4 sm:px-6">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Button
+                type="button"
+                variant="secondary"
+                className="h-9 gap-2 bg-white text-slate-800 hover:bg-violet-50"
+                onClick={() => navigate("/dashboard-estudante")}
+              >
+                <ArrowLeft className="size-4" />
+                Voltar
+              </Button>
+              <img
+                src="/Aptana_branco.png"
+                alt="Aptana"
+                className="size-9 rounded-md bg-white object-contain"
+              />
+              <span>
+                <strong className="block text-sm font-medium">
+                  {baralho.nome}
+                </strong>
+                <span className="block text-xs text-violet-200">
+                  {etapa === "conclusao"
+                    ? "Baralho concluído"
+                    : `Card ${indice + 1} de ${baralho.cards.length}`}
+                </span>
               </span>
-            </span>
-          </div>
+            </div>
 
-          <div className="hidden text-right sm:block">
-            <span className="block text-xs text-violet-200">Progresso</span>
-            <span className="flex gap-1" aria-label={`${concluidos} cards concluídos`}>
-              {baralho.cards.map((item, posicao) => (
-                <span
-                  key={item.id}
-                  className={`size-2 rounded-full ${posicao < concluidos ? "bg-emerald-300" : "bg-violet-400"}`}
-                />
-              ))}
-            </span>
+            <div className="hidden text-right sm:block">
+              <span className="block text-xs text-violet-300">Progresso</span>
+              <span
+                className="flex gap-1"
+                aria-label={`${concluidos} cards concluídos`}
+              >
+                {baralho.cards.map((item, posicao) => (
+                  <span
+                    key={item.id}
+                    className={`size-2 rounded-full transition-colors duration-300 ${
+                      etapa === "conclusao"
+                        ? "bg-emerald-300"
+                        : posicao < indice
+                          ? "bg-white"
+                          : "bg-violet-400"
+                    }`}
+                  />
+                ))}
+              </span>
+            </div>
           </div>
-        </div>
-        <div className="mx-auto h-1.5 max-w-6xl overflow-hidden rounded-full bg-violet-500">
           <div
-            className="h-full rounded-full bg-yellow-300 transition-all duration-300"
-            style={{ width: `${progresso}%` }}
-          />
+            className="mt-3 h-1.5 overflow-hidden rounded-full bg-violet-500"
+            role="progressbar"
+            aria-label="Progresso do baralho"
+            aria-valuemin={0}
+            aria-valuemax={baralho.cards.length}
+            aria-valuenow={concluidos}
+          >
+            <div
+              className="h-full rounded-full bg-[#ffbf33] transition-[width] duration-300 ease-out"
+              style={{ width: `${progresso}%` }}
+            />
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-12 sm:py-20">
+      <main className="flex w-full flex-col items-center px-4 py-12 sm:py-20">
         {etapa === "conclusao" ? (
           <>
             <section className="w-full max-w-xl rounded-2xl border border-violet-200 bg-white px-6 py-10 text-center shadow-xl sm:px-10">
@@ -188,24 +213,48 @@ export default function EstudarBaralho() {
                 Você concluiu o baralho de {baralho.nome}
               </p>
               <div className="mt-6 grid grid-cols-2 gap-4 rounded-xl bg-violet-50 p-5 sm:grid-cols-4">
-                <Resumo valor={baralho.cards.length} legenda="cards estudados" cor="text-violet-700" />
-                <Resumo valor={`${minutos} min`} legenda="tempo de estudo" cor="text-emerald-600" />
-                <Resumo valor={`${aproveitamento}%`} legenda="aproveitamento" cor="text-orange-500" />
-                <Resumo valor="7" legenda="dias seguidos" cor="text-violet-700" icon={<Flame className="size-4 text-orange-500" />} />
+                <Resumo
+                  valor={baralho.cards.length}
+                  legenda="cards estudados"
+                  cor="text-violet-700"
+                />
+                <Resumo
+                  valor={`${minutos} min`}
+                  legenda="tempo de estudo"
+                  cor="text-emerald-600"
+                />
+                <Resumo
+                  valor={`${aproveitamento}%`}
+                  legenda="aproveitamento"
+                  cor="text-orange-500"
+                />
+                <Resumo
+                  valor="7"
+                  legenda="dias seguidos"
+                  cor="text-violet-700"
+                  icon={<Flame className="size-4 text-orange-500" />}
+                />
               </div>
             </section>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button variant="outline" className="bg-white" onClick={() => navigate("/dashboard-estudante?tab=baralhos")}>
+            <div className="mt-8  flex flex-wrap justify-center gap-3">
+              <Button
+                variant="outline"
+                className="bg-white h-[45px] rounded-full p-3 w-[200px]"
+                onClick={() => navigate("/dashboard-estudante?tab=baralhos")}
+              >
                 Estudar outro baralho
               </Button>
-              <Button className="bg-violet-700 text-white hover:bg-violet-800" onClick={() => navigate("/dashboard-estudante")}>
+              <Button
+                className=" flex h-[45px] w-[200px] rounded-full bg-violet-700 text-white hover:bg-violet-800"
+                onClick={() => navigate("/dashboard-estudante")}
+              >
                 Voltar às Disciplinas
               </Button>
             </div>
           </>
         ) : (
           <>
-            <section className="w-full max-w-xl rounded-2xl border border-violet-200 bg-white p-6 text-center shadow-xl sm:p-10">
+            <section className="w-full max-w-xl rounded-2xl border border-violet-200 bg-white p-6 text-center shadow-2xl sm:p-10">
               <span className="inline-flex rounded-full bg-violet-100 px-4 py-2 text-xs font-semibold uppercase text-violet-700">
                 Pergunta
               </span>
@@ -215,10 +264,15 @@ export default function EstudarBaralho() {
 
               {etapa === "pergunta" ? (
                 <>
-                  <Button className="mt-6 min-w-48 rounded-full bg-violet-700 text-white hover:bg-violet-800" onClick={() => setEtapa("resposta")}>
+                  <Button
+                    className="mt-6 min-w-48 rounded-full bg-violet-700 text-white hover:bg-violet-800"
+                    onClick={() => setEtapa("resposta")}
+                  >
                     Mostrar Resposta
                   </Button>
-                  <p className="mt-4 text-xs text-slate-500">Ou pressione Espaço para revelar</p>
+                  <p className="mt-4 text-xs text-slate-500">
+                    Ou pressione Espaço para revelar
+                  </p>
                 </>
               ) : (
                 <>
@@ -248,24 +302,47 @@ export default function EstudarBaralho() {
                         <span className="flex items-center justify-center gap-1 text-sm font-semibold">
                           <Icon className="size-4" /> {opcao.valor}
                         </span>
-                        <strong className="mt-1 block text-xs">{opcao.titulo}</strong>
-                        <span className="block text-[10px]">{opcao.descricao}</span>
+                        <strong className="mt-1 block text-xs">
+                          {opcao.titulo}
+                        </strong>
+                        <span className="block text-[10px]">
+                          {opcao.descricao}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
-                <p className="mt-3 text-xs text-slate-500">Use as teclas 1–4 para responder rapidamente</p>
-                <button type="button" className="mt-2 text-xs font-medium text-violet-700 hover:underline" onClick={() => setEtapa("pergunta")}>
+                <p className="mt-3 text-xs text-slate-500">
+                  Use as teclas 1–4 para responder rapidamente
+                </p>
+                <button
+                  type="button"
+                  className="mt-2 text-xs font-medium text-violet-700 hover:underline"
+                  onClick={() => setEtapa("pergunta")}
+                >
                   ↻ Virei o card sem querer
                 </button>
               </section>
             )}
 
-            <div className="mt-8 flex w-full max-w-xl items-center justify-between text-xs text-slate-500">
-              <Button type="button" variant="outline" size="sm" disabled={indice === 0} onClick={voltarCard} className="bg-white">
-                <ArrowLeft className="size-3" /> Card anterior
+            <div className="mt-8 grid w-1/2 max-w-xl grid-cols-3 items-center text-xs text-slate-500">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={indice === 0}
+                onClick={voltarCard}
+                className="justify-self-start bg-white"
+              >
+                <ArrowLeft className="size-3" />
+                Card anterior
               </Button>
-              <span>{indice} de {baralho.cards.length} estudados</span>
+
+              <span className="justify-self-center whitespace-nowrap">
+                {indice} de {baralho.cards.length} estudados
+              </span>
+
+              <div />
             </div>
           </>
         )}
@@ -287,8 +364,11 @@ function Resumo({
 }) {
   return (
     <div>
-      <strong className={`flex items-center justify-center gap-1 text-lg ${cor}`}>
-        {icon}{valor}
+      <strong
+        className={`flex items-center justify-center gap-1 text-lg ${cor}`}
+      >
+        {icon}
+        {valor}
       </strong>
       <span className="block text-[10px] text-slate-500">{legenda}</span>
     </div>

@@ -6,31 +6,44 @@ import {
   Folder,
   GraduationCap,
   MessageSquare,
-  Plus,
-  UserRoundCog,
   Users,
 } from "lucide-react";
 
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { Button } from "../../../@/components/ui/button";
 import { AnalyticsTab } from "./professor-tabs/analytics-tab";
-import { analyticsTurma, dadosTurmas } from "./professor-tabs/dashboard-professor-data";
+import {
+  analyticsTurma,
+  dadosTurmas,
+  type AlunoData,
+  type Turma,
+} from "./professor-tabs/dashboard-professor-data";
 import { ForumTab } from "./professor-tabs/forum-tab";
+import { GerenciarAlunosDialog } from "./professor-tabs/gerenciar-alunos-dialog";
 import { MinhaTurmaTab } from "./professor-tabs/minha-turma-tab";
+import { NovaTurmaDialog } from "./professor-tabs/nova-turma-dialog";
 
 type Aba = "turma" | "forum" | "analytics";
 
 export default function DashboardProfessor() {
   const navigate = useNavigate();
+  const [turmas, setTurmas] = useState<Turma[]>(dadosTurmas);
   const [turmaId, setTurmaId] = useState(dadosTurmas[0]?.id ?? 0);
   const [aba, setAba] = useState<Aba>("turma");
-  const turma = useMemo(
-    () => dadosTurmas.find((item) => item.id === turmaId) ?? dadosTurmas[0],
-    [turmaId],
+  const [alunosPorTurma, setAlunosPorTurma] = useState<
+    Record<number, AlunoData[]>
+  >(() =>
+    Object.fromEntries(
+      dadosTurmas.map((item) => [item.id, item.alunos]),
+    ),
   );
+  const turma = useMemo(
+    () => turmas.find((item) => item.id === turmaId) ?? turmas[0],
+    [turmaId, turmas],
+  );
+  const alunosTurma = turma ? (alunosPorTurma[turma.id] ?? turma.alunos) : [];
 
   if (!turma) {
-    return <div className="grid min-h-screen place-items-center">Nenhuma turma encontrada.</div>;
+    return <div className="grid place-items-center">Nenhuma turma encontrada.</div>;
   }
 
   const abas: { id: Aba; texto: string; icone: ReactNode; aviso?: number }[] = [
@@ -39,8 +52,44 @@ export default function DashboardProfessor() {
     { id: "analytics", texto: "Analytics", icone: <BarChart3 className="size-4" /> },
   ];
 
+  function removerAluno(alunoId: number) {
+    setAlunosPorTurma((estadoAtual) => ({
+      ...estadoAtual,
+      [turma.id]: alunosTurma.filter((aluno) => aluno.id !== alunoId),
+    }));
+  }
+
+  function criarTurma({ nome, disciplina }: { nome: string; disciplina: string }) {
+    const novoId = Math.max(0, ...turmas.map((item) => item.id)) + 1;
+    const prefixoDisciplina = disciplina
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9]/g, "")
+      .slice(0, 3)
+      .toUpperCase();
+    const novaTurma: Turma = {
+      id: novoId,
+      titulo: `${nome} - ${disciplina}`,
+      professor: turma.professor,
+      codigo: `${prefixoDisciplina || "TUR"}-${String(novoId).padStart(4, "0")}`,
+      alunos: [],
+      quantidade_alunos: 0,
+      quantidade_cards: 0,
+      estudos_hoje: 0,
+      pastas: [],
+    };
+
+    setTurmas((estadoAtual) => [...estadoAtual, novaTurma]);
+    setAlunosPorTurma((estadoAtual) => ({
+      ...estadoAtual,
+      [novoId]: [],
+    }));
+    setTurmaId(novoId);
+    setAba("turma");
+  }
+
   return (
-    <div className="min-h-screen bg-[#faf9fd] text-slate-950">
+    <div className="w-full">
       <DashboardHeader
         userName={turma.professor}
         diasSequencia={0}
@@ -51,12 +100,12 @@ export default function DashboardProfessor() {
         indicators={[
           {
             icon: <GraduationCap className="size-5 shrink-0 text-violet-700" />,
-            value: dadosTurmas.length,
-            label: dadosTurmas.length === 1 ? "turma" : "turmas",
+            value: turmas.length,
+            label: turmas.length === 1 ? "turma" : "turmas",
           },
           {
             icon: <Users className="size-5 shrink-0 text-emerald-600" />,
-            value: turma.quantidade_alunos,
+            value: alunosTurma.length,
             label: "alunos",
           },
           {
@@ -72,7 +121,7 @@ export default function DashboardProfessor() {
         ]}
       />
 
-      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <main className="w-full px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-3">
           <select
             value={turmaId}
@@ -80,21 +129,17 @@ export default function DashboardProfessor() {
             aria-label="Selecionar turma"
             className="h-11 w-[220px] rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           >
-            {dadosTurmas.map((item) => (
+            {turmas.map((item) => (
               <option key={item.id} value={item.id}>{item.titulo}</option>
             ))}
           </select>
-          <Button variant="outline" className="h-11 border-slate-200 px-5 text-sm text-slate-700">
-            <UserRoundCog className="size-4" /> Gerenciar Alunos{" "}
-            <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] text-blue-700">{turma.quantidade_alunos}</span>
-          </Button>
-          <Button
-            variant="outline"
-            className="h-11 border-slate-200 px-5 text-sm text-slate-700"
-            onClick={() => navigate("/dashboard-professor/criar-turma")}
-          >
-            <Plus className="size-4" /> Nova Turma
-          </Button>
+          <GerenciarAlunosDialog
+            turma={turma.titulo}
+            codigo={turma.codigo}
+            alunos={alunosTurma}
+            onRemoverAluno={removerAluno}
+          />
+          <NovaTurmaDialog onCriarTurma={criarTurma} />
         </div>
 
         <nav className="mb-8 mt-4 flex flex-wrap gap-3" aria-label="Seções da turma">
