@@ -1,50 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
-  CheckCircle2,
   Flame,
-  RotateCcw,
   Trophy,
-  TriangleAlert,
-  Zap,
 } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
 
 import { Button } from "../../../@/components/ui/button";
+import { dificuldades } from "./student-tabs/dificuldades";
 import { dadosTurmas } from "./student-tabs/dashboard-estudante-data";
 
 type Etapa = "pergunta" | "resposta" | "conclusao";
-
-const dificuldades = [
-  {
-    valor: 1,
-    titulo: "De novo",
-    descricao: "Esqueci",
-    icon: RotateCcw,
-    estilo: "bg-red-500 hover:bg-red-600",
-  },
-  {
-    valor: 2,
-    titulo: "Difícil",
-    descricao: "Lembrei com dificuldade",
-    icon: TriangleAlert,
-    estilo: "bg-orange-500 hover:bg-orange-600",
-  },
-  {
-    valor: 3,
-    titulo: "Bom",
-    descricao: "Lembrei",
-    icon: CheckCircle2,
-    estilo: "bg-emerald-500 hover:bg-emerald-600",
-  },
-  {
-    valor: 4,
-    titulo: "Fácil",
-    descricao: "Não vou esquecer",
-    icon: Zap,
-    estilo: "bg-violet-700 hover:bg-violet-800",
-  },
-] as const;
 
 export default function EstudarBaralho() {
   const navigate = useNavigate();

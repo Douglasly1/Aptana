@@ -12,12 +12,11 @@ import AnalyticsCompleto from "@/pages/dashboard/analytics-completo";
 import DashboardEstudante from "@/pages/dashboard/dashboard-estudante";
 import DashboardProfessor from "@/pages/dashboard/dashboard-professor";
 import EstudarBaralho from "@/pages/dashboard/estudar-baralho";
-import Home from "@/pages/home";
 import Login from "@/pages/login";
 import RecuperarSenha from "@/pages/recuperar-senha";
 import { queryClient } from "@/services/api";
 
-type PageLayout = "centered" | "auth" | "dashboard" | "study";
+type PageLayout = "auth" | "dashboard" | "study";
 
 type PageHandle = {
   layout: PageLayout;
@@ -27,11 +26,6 @@ const pageLayouts: Record<
   PageLayout,
   { shell: string; container: string }
 > = {
-  centered: {
-    shell: "bg-[#f8f7fb]",
-    container:
-      "grid min-h-dvh w-full place-items-center px-4 py-10 [&>main]:grid [&>main]:place-items-center",
-  },
   auth: {
     shell: "bg-[#f8f7fb]",
     container: "grid min-h-dvh w-full",
@@ -64,7 +58,7 @@ function AppContainer() {
 }
 
 const pages: RouteObject[] = [
-  { index: true, element: <Home />, handle: { layout: "centered" } },
+  { index: true, element: <Login />, handle: { layout: "auth" } },
   { path: "login", element: <Login />, handle: { layout: "auth" } },
   { path: "cadastro", element: <Cadastro />, handle: { layout: "auth" } },
   {

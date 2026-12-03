@@ -6,7 +6,6 @@ import {
   Mail,
   InfoIcon,
 } from "lucide-react";
-import { toast } from "sonner";
 import { useNavigate } from "react-router";
 
 import { Button } from "../../../@/components/ui/button";
@@ -39,7 +38,7 @@ export function LoginForm({ profile, onBack }: LoginFormProps) {
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    toast.success(`Login de ${label.toLowerCase()} realizado com sucesso`);
+    navigate(`/dashboard-${profile}`);
   }
 
   return (
@@ -63,10 +62,10 @@ export function LoginForm({ profile, onBack }: LoginFormProps) {
         </h2>
       </div>
       <p className="mt-3 text-sm text-slate-500">
-        Entre com suas credenciais para continuar.
+        Você pode entrar em modo de demonstração com os campos em branco.
       </p>
 
-      <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+      <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
         <div className="space-y-2">
           <Label htmlFor={`${profile}-email`}>
             <Mail className="size-4" /> Email
@@ -77,7 +76,6 @@ export function LoginForm({ profile, onBack }: LoginFormProps) {
             type="email"
             placeholder="seu@email.com"
             autoComplete="email"
-            required
             className="h-10 bg-violet-50/50 focus-visible:border-violet-500 focus-visible:ring-violet-200"
           />
         </div>
@@ -100,7 +98,6 @@ export function LoginForm({ profile, onBack }: LoginFormProps) {
             type="password"
             placeholder="Sua senha"
             autoComplete="current-password"
-            required
             className="h-10 bg-violet-50/50 focus-visible:border-violet-500 focus-visible:ring-violet-200"
           />
         </div>

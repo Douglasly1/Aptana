@@ -6,6 +6,7 @@ import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { BaralhosTab } from "./student-tabs/baralhos-tab";
 import { DisciplinasTab } from "./student-tabs/disciplinas-tab";
 import { ForumTab } from "./student-tabs/forum-tab";
+import { OnboardingEstudante } from "./student-tabs/onboarding-estudante";
 
 type Tab = "disciplinas" | "baralhos" | "forum";
 
@@ -65,6 +66,7 @@ export default function DashboardEstudante() {
         {tab === "baralhos" && <BaralhosTab />}
         {tab === "forum" && <ForumTab />}
       </main>
+      <OnboardingEstudante />
     </div>
   );
 }

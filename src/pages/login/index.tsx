@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { BookOpen, GraduationCap } from "lucide-react";
 
 import { Button } from "../../../@/components/ui/button";
@@ -38,6 +39,7 @@ const profileOptions = {
 };
 
 function Login() {
+  const navigate = useNavigate();
   const [activeProfile, setActiveProfile] = useState<LoginProfile | null>(null);
 
   return (
@@ -88,14 +90,14 @@ function Login() {
                     <Button
                       variant="outline"
                       className="h-9 bg-[#faf9fc] text-xs hover:border-violet-300 hover:bg-violet-50"
-                      onClick={() => setActiveProfile("estudante")}
+                      onClick={() => navigate("/dashboard-estudante")}
                     >
                       Demo Estudante
                     </Button>
                     <Button
                       variant="outline"
                       className="h-9 bg-[#faf9fc] text-xs hover:border-violet-300 hover:bg-violet-50"
-                      onClick={() => setActiveProfile("professor")}
+                      onClick={() => navigate("/dashboard-professor")}
                     >
                       Demo Professor
                     </Button>
